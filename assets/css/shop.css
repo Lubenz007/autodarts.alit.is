@@ -83,8 +83,9 @@ html.dark {
 .shop-chip-btn:hover { border-color: var(--shop-accent); }
 .shop-tees-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem .75rem; }
 .shop-tee { display: grid; grid-template-columns: 2.6rem 1fr 1fr; gap: .4rem; align-items: center; font-size: .85rem; }
-.shop-tee select { width: 100%; padding: .35rem .4rem; border: 1px solid var(--shop-border); border-radius: 8px; background: transparent; color: inherit; font-size: .9rem; }
-.shop-tee select option { color: #111; }
+.shop-tee select { width: 100%; padding: .35rem .4rem; border: 1px solid var(--shop-border); border-radius: 8px; background: var(--shop-bg); color: var(--shop-text); font-size: .9rem; }
+.shop-tee select option { background: var(--shop-bg); color: var(--shop-text); }
+html.dark .shop-tee select { color-scheme: dark; }
 .shop-tee b { text-align: center; }
 @media (max-width: 480px) { .shop-tees-rows { grid-template-columns: 1fr; } }
 
