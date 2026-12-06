@@ -12,6 +12,10 @@ checkout_url: /verslun/karfa/
 
 colors: [Svartur, Hvítur, Rauður, Blár, Grænn]
 
+# Golftí: litur og hæð valin fyrir hvert tí (vörur með tees: { count, sizes } eða tees: { all: true })
+tee_colors: [Rautt, Grænt, Gult]
+tee_sizes: [10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+
 # Stungið upp á í körfunni, ef varan er ekki þegar í körfu
 upsell: [pilukarusell, piluturn, piluhaldari-spjald, oddahaldari-3, bjorkassi, sett]
 
@@ -182,6 +186,57 @@ products:
     legacy: Bjórkassi með kælingu, sérsniðnum texta og merki
     text: { label: Texti á handfang, max: 14, upper: true, hint: Merkið sendir þú á bensi@hitt.is eftir pöntun. }
 
+  golfti-kassi:
+    name: Akkeri — kassi
+    price: 4500
+    short: Skrúfað lok, 6 göt fyrir bönd, þú fyllir með möl
+    image: /images/golfti/02-golfti-naermynd-sq.webp
+    url: /verslun/golf/
+    no_color: true
+  golfti-sett:
+    name: Akkeri + 6 tí með böndum
+    price: 8900
+    short: Kassi og 6 mjúk tí, þú velur lit og hæð
+    image: /images/golfti/01-golfti-sett-ofan-800.webp
+    url: /verslun/golf/
+    no_color: true
+    badge: Vinsælast
+    tees: { count: 6, sizes: [20, 25, 30, 40, 45, 50] }
+  golfti-sett-stafir:
+    name: Akkeri + 6 tí, þínir stafir á lokinu
+    price: 10900
+    short: Golfkylfur og þínir stafir í lokinu
+    image: /images/golfti/02-golfti-naermynd-800.webp
+    url: /verslun/golf/
+    no_color: true
+    text: { label: Stafir á lokið, max: 3, upper: true, hint: "Allt að 3 stafir, t.d. upphafsstafir. Merki í staðinn? Sendu það á bensi@hitt.is eftir pöntun." }
+    tees: { count: 6, sizes: [20, 25, 30, 40, 45, 50] }
+  golfti-1:
+    name: Auka tí með bandi
+    price: 800
+    short: Eitt mjúkt tí, þú velur lit og hæð
+    image: /images/golfti/02-golfti-naermynd-sq.webp
+    url: /verslun/golf/
+    no_color: true
+    tees: { count: 1, sizes: [45] }
+  golfti-6:
+    name: 6 auka tí með böndum
+    price: 3900
+    short: Fyllir öll 6 götin, blandaðu litum og hæðum
+    image: /images/golfti/01-golfti-sett-ofan-800.webp
+    url: /verslun/golf/
+    no_color: true
+    tees: { count: 6, sizes: [20, 25, 30, 40, 45, 50] }
+  golfti-10:
+    name: Öll 10 hæðirnar, án banda
+    price: 3500
+    short: Eitt tí í hverri hæð 10–55 mm, til að skipta um á böndunum
+    image: /images/golfti/02-golfti-naermynd-sq.webp
+    url: /verslun/golf/
+    no_color: true
+    badge: Besta verðið
+    tees: { all: true }
+
 groups:
   sett:
     options: [standur, standur-ljos, sett-an-wled, sett]
@@ -236,3 +291,9 @@ groups:
   bjorkassi:
     options: [bjorkassi, bjorkassi-texti]
     default: bjorkassi
+  golfti:
+    options: [golfti-kassi, golfti-sett, golfti-sett-stafir]
+    default: golfti-sett
+  golfti-auka:
+    options: [golfti-1, golfti-10, golfti-6]
+    default: golfti-6

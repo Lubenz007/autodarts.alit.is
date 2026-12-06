@@ -123,6 +123,16 @@ images:
     style="background: radial-gradient(ellipse at 50% 80%,rgba(16,185,129,0.15),hsla(0,0%,100%,0));"
   >}}
 
+  {{< hextra/feature-card
+    title="Golftí með akkeri"
+    subtitle="6 mjúk tí bundin við akkeri — engin leit í golfherminum — 8.900 kr."
+    link="/verslun/golf"
+    icon="flag"
+    class="card-photo"
+    image="/images/golfti/02-golfti-naermynd-sq.webp"
+    style="background: radial-gradient(ellipse at 50% 80%,rgba(16,185,129,0.15),hsla(0,0%,100%,0));"
+  >}}
+
 {{< /hextra/feature-grid >}}
 
 <h2 class="home-section-title">Hvernig virkar þetta?</h2>

@@ -1,6 +1,6 @@
 ---
 title: "Verslun"
-description: "Autodarts sett frá 19.900 kr., píluhaldarar, pílukarusell og bjórkassi með kælingu — 3D prentað á Íslandi"
+description: "Autodarts sett frá 19.900 kr., píluhaldarar, pílukarusell, bjórkassi með kælingu og golftí með akkeri — 3D prentað á Íslandi"
 layout: hextra-home
 images:
   - /images/bjorkassi-hero.webp
@@ -34,6 +34,16 @@ images:
     class="card-photo"
     image="/images/bjorkassi-hero-800.webp"
     style="background: radial-gradient(ellipse at 50% 80%,rgba(0,85,255,0.15),hsla(0,0%,100%,0));"
+  >}}
+
+  {{< hextra/feature-card
+    title="Golftí með akkeri"
+    subtitle="6 mjúk tí bundin við akkeri — engin leit í golfherminum — 8.900 kr."
+    link="/verslun/golf"
+    icon="flag"
+    class="card-photo"
+    image="/images/golfti/02-golfti-naermynd-sq.webp"
+    style="background: radial-gradient(ellipse at 50% 80%,rgba(16,185,129,0.15),hsla(0,0%,100%,0));"
   >}}
 
   {{< hextra/feature-card

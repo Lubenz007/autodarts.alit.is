@@ -14,7 +14,7 @@
       <a href="{{ $p.url }}" class="shop-card-name">{{ $p.name }}</a>
       <span class="shop-card-short">{{ $p.short }}</span>
       <span class="shop-card-price" data-price-of="{{ $id }}">{{ partial "shop/price.html" $p.price }}</span>
-      {{- if $p.text }}
+      {{- if or $p.text $p.tees }}
       <a href="{{ $p.url }}" class="shop-add shop-add-sm">Velja</a>
       {{- else }}
       <button type="button" class="shop-add shop-add-sm" data-add="{{ $id }}">Í körfu</button>

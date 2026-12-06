@@ -94,7 +94,7 @@ function upsellHtml(title) {
   if (!ids.length) return '';
   return `<div class="shop-up"><span class="shop-label">${title}</span>${ids.map((id) => {
     const p = P[id];
-    const btn = p.text ? `<a class="shop-add shop-add-sm" href="${esc(p.url)}">Velja</a>`
+    const btn = (p.text || p.tees) ? `<a class="shop-add shop-add-sm" href="${esc(p.url)}">Velja</a>`
                        : `<button type="button" class="shop-add shop-add-sm" data-add="${id}">+ Bæta við</button>`;
     return `<div class="shop-line">
       <a href="${esc(p.url)}"><img src="${esc(p.image)}" alt="${esc(p.name)}"></a>
@@ -177,7 +177,42 @@ function initBuy(box) {
   const textWrap = $('.shop-text', box);
   const textIn = $('input', textWrap);
   const parts = $(`.shop-parts[data-group="${gid}"]`);
+  const teesWrap = $('.shop-tees', box);
+  const teeRows = $('.shop-tees-rows', teesWrap);
   const selected = () => $(`input[name="opt-${gid}"]:checked`, box).value;
+
+  // Golftí: ein lína á hvert tí með lit og hæð (tees.all = ein lína á hverja hæð, bara litur)
+  const teeColors = SHOP.tee_colors || [];
+  const teeSizes = SHOP.tee_sizes || [];
+  const opts = (vals, sel, fmt) => vals.map((v) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(fmt(v))}</option>`).join('');
+  $('.shop-tees-all', teesWrap).insertAdjacentHTML('beforeend',
+    teeColors.map((c) => `<button type="button" class="shop-chip-btn" data-tee-color="${esc(c)}">${esc(c)}</button>`).join(''));
+  teesWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tee-color]');
+    if (b) $$('select[data-tee="color"]', teeRows).forEach((s) => { s.value = b.dataset.teeColor; });
+  });
+  let teeKey = '';
+  function renderTees(t) {
+    const key = t ? JSON.stringify(t) : '';
+    if (key === teeKey) return;
+    // Halda litum og hæðum sem búið er að velja þegar skipt er á milli vara
+    const prev = $$('.shop-tee', teeRows).map((r) => ({ c: $('[data-tee="color"]', r).value, s: ($('[data-tee="size"]', r) || {}).value }));
+    teeKey = key;
+    if (!t) { teeRows.innerHTML = ''; return; }
+    const rows = t.all ? teeSizes.map((s) => ({ size: s, fixed: true })) : Array.from({ length: t.count }, (_, i) => ({ size: (t.sizes || [])[i] || teeSizes[0] }));
+    teeRows.innerHTML = rows.map((r, i) => {
+      const c = (prev[i] && prev[i].c) || teeColors[0];
+      const s = (!r.fixed && prev[i] && prev[i].s) || r.size;
+      return `<div class="shop-tee"><span>${rows.length > 1 ? `Tí ${i + 1}` : 'Tí'}</span>
+        <select data-tee="color" aria-label="Litur á tí ${i + 1}">${opts(teeColors, c, (v) => v)}</select>
+        ${r.fixed ? `<b data-tee-size="${s}">${s} mm</b>` : `<select data-tee="size" aria-label="Hæð á tí ${i + 1}">${opts(teeSizes, s, (v) => `${v} mm`)}</select>`}
+      </div>`;
+    }).join('');
+  }
+  const teeSpec = () => $$('.shop-tee', teeRows).map((r) => {
+    const s = $('[data-tee="size"]', r);
+    return `${s ? s.value : $('[data-tee-size]', r).dataset.teeSize} mm ${$('[data-tee="color"]', r).value.toLowerCase()}`;
+  }).join(', ');
 
   function update() {
     const id = selected(), p = P[id];
@@ -191,6 +226,8 @@ function initBuy(box) {
       textIn.style.textTransform = p.text.upper ? 'uppercase' : '';
       $('small', textWrap).textContent = p.text.hint || '';
     }
+    teesWrap.hidden = !p.tees;
+    renderTees(p.tees);
     if (parts && g.includes) {
       const inc = g.includes[id] || [];
       $$('.shop-part', parts).forEach((b) => {
@@ -210,6 +247,7 @@ function initBuy(box) {
     if (p.text && p.text.upper) text = text.toUpperCase();
     if (p.text && !text) { textIn.focus(); textIn.classList.add('is-err'); return; }
     textIn.classList.remove('is-err');
+    if (p.tees) text = [text, `tí: ${teeSpec()}`].filter(Boolean).join(' · ');
     const c = $(`input[name="color-${gid}"]:checked`, box);
     add(id, c && c.value, text);
     flash(e.currentTarget);
